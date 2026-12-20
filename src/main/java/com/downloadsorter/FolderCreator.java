@@ -7,5 +7,5 @@ package com.downloadsorter;
  *  - Store a List of (source Path, target Path) pairs (a small record works well)
  *  - add(...), getMoves(), and a method that prints a readable summary
  */
-public class MovePlan {
+public class FolderCreator {
 }
