@@ -12,12 +12,6 @@ import java.util.List;
 
 public class FolderCreator {
 
-    /**
-     * Looks at every file (not folder) directly inside the given folder and creates
-     * a "0 - .ext" folder for each file type that doesn't already have one.
-     *
-     * @return the folders that were newly created
-     */
     public static List<Path> createFolders(Path downloads) throws IOException {
         List<Path> created = new ArrayList<>(); // folders to be added
 
@@ -28,7 +22,9 @@ public class FolderCreator {
                 }
 
                 String fileName = entry.getFileName().toString();
-                
+                if (getExtension(fileName).isEmpty()) {
+                    continue; // skip files with no extension
+                }
 
                 Path target = downloads.resolve(folderName(fileName)); // finds the folder for the file
                 if (!Files.isDirectory(target)) {
@@ -40,13 +36,12 @@ public class FolderCreator {
         return created; // return the folder to be created
     }
 
-    /** "setup.EXE" -> "0 - .exe", "README" -> "0 - no extension" */
+    // Creates folder names
     public static String folderName(String fileName) {
-        String ext = getExtension(fileName);
-        return ext.isEmpty() ? "0 - no extension" : "0 - ." + ext;
+        return "0 - ." + getExtension(fileName);
     }
 
-    /** "setup.EXE" -> "exe"; returns "" for "README", ".gitignore" or "file." */
+    // Getter for the file type
     static String getExtension(String fileName) {
         int dot = fileName.lastIndexOf('.');
         if (dot <= 0 || dot == fileName.length() - 1) {
