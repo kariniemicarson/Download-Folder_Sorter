@@ -34,6 +34,32 @@ public class FileOrganizer {
         }
     }
 
+    // Deletes every empty folder directly inside downloads
+    public void cleaner(Path downloads) throws IOException {
+        List<Path> emptyFolders = new ArrayList<>();
+
+        // find the empty folders
+        try (DirectoryStream<Path> entries = Files.newDirectoryStream(downloads)) {
+            for (Path entry : entries) {
+                if (Files.isDirectory(entry) && isEmpty(entry)) {
+                    emptyFolders.add(entry);
+                }
+            }
+        }
+
+        // delete 
+        for (Path folder : emptyFolders) {
+            Files.delete(folder);
+        }
+    }
+
+    // True if the folder is empty
+    private boolean isEmpty(Path folder) throws IOException {
+        try (DirectoryStream<Path> contents = Files.newDirectoryStream(folder)) {
+            return !contents.iterator().hasNext();
+        }
+    }
+
     // Marks the destination for every loose file
     public Path moveFile(Path file, Path downloads) throws IOException {
         String fileName = file.getFileName().toString();

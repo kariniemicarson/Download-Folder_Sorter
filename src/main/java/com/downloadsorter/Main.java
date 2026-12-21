@@ -10,5 +10,7 @@ public class Main {
         FolderCreator.createFolders(downloads); // make the folders
 
         new FileOrganizer().organize(downloads);
+
+        new FileOrganizer().cleaner(downloads);
     }
 }
