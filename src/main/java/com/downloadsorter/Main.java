@@ -8,5 +8,7 @@ public class Main {
         Path downloads = Path.of(System.getProperty("user.home"), "Downloads"); // path to downloads folder
 
         FolderCreator.createFolders(downloads); // make the folders
+
+        new FileOrganizer().organize(downloads);
     }
 }
