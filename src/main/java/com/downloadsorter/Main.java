@@ -11,8 +11,8 @@ public class Main {
 
         FolderCreator.createFolders(downloads); // make the folders
 
-        new FileOrganizer().organize(downloads);
+        new FileOrganizer().organize(downloads); // organize the folders
 
-        new FileOrganizer().cleaner(downloads);
+        new FileOrganizer().cleaner(downloads); // clean up empty folders
     }
 }

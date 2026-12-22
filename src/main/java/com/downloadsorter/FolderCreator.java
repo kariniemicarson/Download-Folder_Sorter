@@ -15,7 +15,7 @@ public class FolderCreator {
     public static List<Path> createFolders(Path downloads) throws IOException {
         List<Path> created = new ArrayList<>(); // folders to be added
 
-        try (DirectoryStream<Path> entries = Files.newDirectoryStream(downloads)) { //open folder to sort
+        try (DirectoryStream<Path> entries = Files.newDirectoryStream(downloads)) { // open folder to sort
             for (Path entry : entries) {
                 if (!Files.isRegularFile(entry)) {
                     continue; // skip file if it's a folder
