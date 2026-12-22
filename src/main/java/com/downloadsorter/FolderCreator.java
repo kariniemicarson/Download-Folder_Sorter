@@ -7,11 +7,11 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 
-
-// Creates one folder per file type (e.g. "0 - .exe") for the loose files in the folder.
+// Methods pertaining to creating folders
 
 public class FolderCreator {
 
+    // Creates folders
     public static List<Path> createFolders(Path downloads) throws IOException {
         List<Path> created = new ArrayList<>(); // folders to be added
 
