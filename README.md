@@ -1,6 +1,6 @@
 # Download Folder Sorter
 
-Java tool that sorts a cluttered Downloads folder into subfolders by file type, with a preview mode so nothing moves until you confirm.
+Java tool that sorts a cluttered Downloads folder into subfolders based on file type
 
 ## Built with
 - Java 21
